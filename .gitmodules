@@ -1,0 +1,18 @@
+[submodule "kvd-spec"]
+	path = kvd-spec
+	url = https://github.com/key-value-document/kvd-spec.git
+[submodule "kvd-rs"]
+	path = kvd-rs
+	url = https://github.com/key-value-document/kvd-rs.git
+[submodule "pykvd"]
+	path = pykvd
+	url = https://github.com/key-value-document/pykvd.git
+[submodule "json2kvd"]
+	path = json2kvd
+	url = https://github.com/key-value-document/json2kvd.git
+[submodule "yaml2kvd"]
+	path = yaml2kvd
+	url = https://github.com/key-value-document/yaml2kvd.git
+[submodule "kvd-lsp"]
+	path = kvd-lsp
+	url = https://github.com/key-value-document/kvd-lsp.git
