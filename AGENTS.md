@@ -13,7 +13,7 @@ All of them live under the `key-value-document` GitHub organization.
 
 | Path | GitHub | Role |
 |---|---|---|
-| `kvd-spec/` | `key-value-document/kvd-spec` | Normative specification, guide, and conformance examples. CI parses every spec example with `kvd-rs`. |
+| `kvd-spec/` | `key-value-document/kvd-spec` | Normative specification, guide, and conformance examples. CI parses every spec example with `kvd-rs`. Versioned independently of `kvd-rs` (its version is the spec version). |
 | `kvd-rs/` | `key-value-document/kvd-rs` | Core Rust implementation: value model, parser, serializer, error model, §9 schema validation, optional serde support. Published to crates.io. |
 | `pykvd/` | `key-value-document/pykvd` | Python bindings for `kvd-rs` via PyO3 + maturin (`abi3-py311`). Published to PyPI. |
 | `json2kvd/` | `key-value-document/json2kvd` | CLI and library converting JSON ↔ KVD. |
@@ -69,6 +69,18 @@ submodules checked out together.
 - crates.io and PyPI versions are immutable: never reuse or move a tag.
 - Do not commit build output (`target/`, `dist/`, `node_modules/`, `.vsix`).
 
+### Versioning
+
+Each repository has its own version line; do not assume they move together.
+
+- `kvd-rs`, `json2kvd`, `yaml2kvd`, `kvd-lsp`: crate versions.
+- `pykvd`: Python package version; must equal the release tag.
+- `kvd-lsp`: the crate version is mirrored in `editors/vscode/package.json`
+  and `editors/vscode/package-lock.json`.
+- `kvd-spec`: the **spec version** (currently 1.1.0), independent of the
+  `kvd-rs` crate version. Updating the `kvd-rs` dev-dependency does not bump
+  `kvd-spec` and does not require a release or tag.
+
 ## Standard task: update dependencies and bump a version
 
 Run these steps inside the affected repository:
@@ -82,6 +94,8 @@ Run these steps inside the affected repository:
    - `kvd-lsp`: also `editors/vscode/package.json`,
      `editors/vscode/package-lock.json` (two occurrences), and add a
      `editors/vscode/CHANGELOG.md` entry.
+   - `kvd-spec`: no version bump; only the `Cargo.lock` entry for the path
+     dev-dependency may change.
    - Update the version shown in the README install snippet when present.
 4. Verify locally:
 
